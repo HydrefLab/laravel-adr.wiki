@@ -2,22 +2,20 @@
 
 The package aims to deliver some tools to use/implement ADR pattern with Laravel.
 
-1. Installation
-2. Introduction
+1. [[Installation|Installation]]
+2. [[Introduction|Introduction]]
    
-   2.1. ADR
-3. Usage
+   2.1. [[ADR|Introduction#adr]]
+3. [[Usage|Usage]]
    
-   3.1. Conventions
+   3.1. [[Conventions|Conventions]]
 
-   3.2. Action & Routing
+   3.2. [[Action & Routing|Action-and-Routing]]
 
-   3.3. Responder
+   3.3. [[Responder|Responder]]
 
-   3.4. Action-Responder binding
+   3.4. [[Action-Responder binding|Action-Responder-binding]]
 
-   3.5. Exceptions
+   3.5. [[Exceptions|Exceptions]]
 
-   3.6. Console
-   
-   3.7. Examples
+   3.6. [[Console|Console]]
