@@ -1,12 +1,19 @@
-Installation
+1. Installation
+2. Introduction
+   
+   2.1. ADR
+3. Usage
+   
+   3.1. Conventions
 
-Introduction
+   3.2. Action & Routing
 
-Usage
-* Conventions
-* Action & Routing
-* Responder
-* Action-Responder binding
-* Exceptions
-* Console
-* Examples
+   3.3. Responder
+
+   3.4. Action-Responder binding
+
+   3.5. Exceptions
+
+   3.6. Console
+   
+   3.7. Examples
