@@ -6,7 +6,7 @@
    
    3.1. [[Conventions|Conventions]]
 
-   3.2. [[Action & Routing|Action-&-Routing]]
+   3.2. [[Action & Routing|Action-and-Routing]]
 
    3.3. [[Responder|Responder]]
 
