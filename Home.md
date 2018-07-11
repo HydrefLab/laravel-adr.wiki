@@ -19,4 +19,5 @@ The package aims to deliver some tools to use/implement ADR pattern with Laravel
    3.5. Exceptions
 
    3.6. Console
-4. Examples
+   
+   3.7. Examples
