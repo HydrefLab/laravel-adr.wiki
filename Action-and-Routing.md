@@ -1,4 +1,4 @@
-### Action
+## Action
 
 An action in _ADR_ is responsible for handling request - call the domain, then call the responder and pass any required 
 data. This simplicity allows to model action as a invokable (callable) class.
@@ -15,9 +15,7 @@ class ShowUserAction extends Action
      */
     public function __invoke(Request $request, $id)
     {
-        $user = User::find($id);
-        
-        return responder($user); // or ResponderFactory::create($request, $user)
+        // ...
     }
 }
 ```
@@ -29,15 +27,58 @@ base action class. This is situation similar to controllers - typically new cont
 `App\Http\Controllers\Controller` class and not its parent `Illuminate\Routing\Controller` class.
 
 Any action should return either responder instance or already built response.
+
+### Creating a responder
  
 Responder can be created/instantiated by:
 * calling `responder` helper method,
+   ```php
+   namespace App\Http\Actions;
+
+   class ShowUserAction extends Action
+   {
+       public function __invoke(Request $request, $id)
+       {
+           $user = User::find($id);
+        
+           return responder($user);
+       }
+   }
+   ```
 * calling static `ResponderFactory::create()` method,
-* using `new` keyword.
+   ```php
+   namespace App\Http\Actions;
+
+   class ShowUsersAction extends Action
+   {
+       public function __invoke()
+       {
+           $users = User::get();
+        
+           return ResponderFactory::create($users);
+       }
+   }
+   ```
+* using `new` keyword
+   ```php
+   namespace App\Http\Actions;
+
+   class ShowUserAction extends Action
+   {
+       public function __invoke(Request $request, $id)
+       {
+           $user = User::find($id);
+        
+           return new ShowUserResponder($user);
+       }
+   }
+   ```
 
 First two methods use auto-resolving mechanism described here.
 
-### Routing
+More about responders can be found here.
+
+## Routing
 
 To register single action route, simply add:
 ```php
@@ -45,7 +86,7 @@ Route::get('users/{id}', \App\Http\Actions\ShowUserAction::class);
 ```
 in your routes file.
 
-#### Resource actions
+### Resource actions
 
 Actions are thin controllers. One resource controller in Laravel corresponds to 7 (!) actions. Registering routes for all
 the actions can be quite bothersome. There is a mechanism to register your resource-like actions' routes in the 
@@ -86,7 +127,7 @@ Route::adrResource('users', 'MyNamespace', ['except' => ['destroy']]);
 The only difference here is that in controller approach namespace or partial namespace of the controller is passed, 
 while in action approach namespace or partial namespace of the all the actions is specified.
 
-##### Resource action class names resolving
+#### Resource action class names resolving
 
 The package adds one default resource action's class name resolver.
 
