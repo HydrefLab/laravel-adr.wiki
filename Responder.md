@@ -26,7 +26,7 @@ class ShowUserActionResponder implements ResponderInterface
 
 Any responder must implement [`ResponderInterface`](https://github.com/HydrefLab/laravel-adr/blob/master/src/Responder/ResponderInterface.php) interface.
 
-### Content negotiation
+## Content negotiation
 
 One of the additional responsibilities of the responder might be the content negotiation.
 
@@ -40,7 +40,7 @@ should be called depending on that format.
 If there is a need, developer can implement content negotiation mechanism on its own, using 
 `HydrefLab\Laravel\ADR\Responder\Responder` class as a reference.
 
-### Middlewares
+## Middlewares
 
 An action in _ADR_ can handle requests of different origin - API ones, typical web ones, etc. This fact introduces small inconvenience related to the middleware. There can be a different set of middlewares for API-like requests and a different set for web-like requests. This is especially the case with `web` and `api` middleware groups in Laravel, that are assigned to route groups by default. 
 
@@ -50,7 +50,7 @@ There are few solutions, but one requires to edit all middlewares, another exten
 
 Is that differ from Laravel's approach? No. Is that less convenient? Yes.
 
-#### Enabling default middleware
+### Enabling default middleware
 
 `App\Http\Actions\Action` class adds mechanism to set default middleware groups (`web` and `api`) based on request 
 type. However, setting default middleware group is disabled by default. It can be enabled for a particular action or 
