@@ -2,7 +2,7 @@ The package adds 4 console commands for generating actions and responders.
 
 All commands use configuration for resolving placement of the generated classes.
 
-### `artisan make:adr:action`
+## `artisan make:adr:action`
 
 Running `php artisan make:adr:action MyAwesomeAction` will create new `MyAwesomeAction` class in proper directory.
  
@@ -15,7 +15,7 @@ Command takes two options:
 `$responderClass` property automatically set),
 * `-t` or `--responder_type` - flag to indicate responder's type: `plain` or `extended`.
 
-### `artisan make:adr:action_resource`
+## `artisan make:adr:action_resource`
 
 Running `php artisan make:adr:action_resource Users` will create resource-like actions (5 or 7). All classes will be generated in proper directory.
 
@@ -30,7 +30,7 @@ command above, i.e. generate set or responders and bind them with controller via
 * `-o` or `--only` - flag to set which resource type to generate (similar to route options),
 * `-e` or `--except` - flag to set which resource type not to generate (similar to route options).
 
-Example:
+### Example:
 ```
 php artisan make:adr:action_resource Users -r -a
 ```
@@ -38,7 +38,7 @@ will generate 5 action classes and 5 responders classes:
 * `DestroyUserAction`, `IndexUsersAction`, `ShowUserAction`, `StoreUserAction`, `UpdateUserAction`,
 * `DestroyUserActionResponder`, `IndexUsersActionResponder`, `ShowUserActionResponder`, `StoreUserActionResponder`, `UpdateUserActionResponder`.
 
-### `artisan make:adr:responder`
+## `artisan make:adr:responder`
 
 Running `php artisan make:adr:responder MyAwesomeActionResponder` will create new `MyAwesomeActionResponder` class in proper directory.
 
@@ -48,7 +48,7 @@ Command takes one argument:
 Command takes one option:
 * `-t` or `--type` - flag to indicate responder's type: `plain` or `extended`.
 
-### `artisan make:adr:responder_resource`
+## `artisan make:adr:responder_resource`
 
 Running `php artisan make:adr:responder_resource Users` will create resource-like responders (5 or 7). All classes will be generated in proper directory.
 
